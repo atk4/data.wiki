@@ -8,5 +8,6 @@ Once library/framework is released and stable it must remain consistent through 
 
 ## Are you starting to write code from scratch?
 
-No. We will use DSQL library (which we wrote ourselves too) for building SQL queries. We are also looking to reuse some goodies from Agile Toolkit Model code ([1](https://github.com/atk4/atk4/blob/develop/lib/Model.php), [2](https://github.com/atk4/atk4/blob/develop/lib/SQL), [3](https://github.com/atk4/atk4/tree/develop/lib/Controller/Data) (Documentation: http://book.agiletoolkit.org/model.html)
+No. We will use DSQL library (which we wrote ourselves too) for building SQL queries. We are also looking to reuse some goodies from Agile Toolkit Model code ([1](https://github.com/atk4/atk4/blob/develop/lib/Model.php), [2](https://github.com/atk4/atk4/blob/develop/lib/SQL), [3], (https://github.com/atk4/atk4/tree/develop/lib/Controller/Data) [Documentation]( http://book.agiletoolkit.org/model.html))
+
 
