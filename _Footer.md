@@ -1,1 +1,1 @@
-WARNING: The Concept is still work-in-progress. Everything can change!
+WARNING: The Concept is still work-in-progress. Everything can change! [Discuss HERE](https://gitter.im/atk4/dataset).
