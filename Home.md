@@ -1,6 +1,6 @@
 This document describes a concept for a new Data Access Layer design. 
 
-Our design goals are:
+## Our design goals are:
 
  - Design around existing challenges in ORM, ActiveRecord and SQL Builders.
  - Come up with a clean concept before coding.
