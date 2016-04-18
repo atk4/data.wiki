@@ -22,3 +22,12 @@ if ($m['can_edit_order']) {
     echo "Permission denied for ".$m['name'];
 }
 ```
+
+You can call load() several times and every time new data will be loaded for your model. If you used other frameworks, you can probably see that we're using different syntax to access data: `$m['name']` instead of `$m->name`. This method is chosen for the several reasons:
+
+ - $m has some useful properties such as $m->table, $m->id, $m->data, and other internal properties.
+ - your fields can contain characters that won't be recognized in a property, e.g. $m['first-name']
+
+While we may be loosing some type-hinting magic by using dynamic fields, the model actually contains field types and other meta-information that can be useful in your application. `$m->getElement('can_edit_order')->type()` can tell your UI layer that this field is a boolean.
+
+How is exactly Business Model loaded from Persistence Model? See [Explicit Loading and Saving](Explicit-Loading-and-Saving).
