@@ -14,6 +14,8 @@ Continuing with examples from [business model section](Business-Models), you sho
 
 ```
 $m = $db->add('Model_Admin');
+$m->load(10);
+
 if ($m['can_edit_order']) {
     echo "You can edit order data".
 } else {
