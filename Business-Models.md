@@ -37,7 +37,8 @@ class Model_Client extends Model_User
         $this->hasMany('Order');
         $this->hasMany('Order_Completed');
 
-        $this->addExpression('completed_orders')->set($this->ref('Order_Completed')->count());
+        $this->addExpression('completed_orders')
+            ->set($this->ref('Order_Completed')->count());
     }
 }
 
