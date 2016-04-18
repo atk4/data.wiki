@@ -22,7 +22,7 @@ Also - please take a look at the quality of code in [DSQL](https://github.com/at
 
 ## How can I help?
 
-We are putting effort into designing this library and making it free (licensed under MIT). You can help us by trying to use it in your project and if you like it - recommending it to others. More information on how to help can be found in main (README.md)[/README.md].
+We are putting effort into designing this library and making it free (licensed under MIT). You can help us by trying to use it in your project and if you like it - recommending it to others. More information on how to help can be found in main (README.md)[README.md].
 
 ## How will this project interact with DSQL?
 
