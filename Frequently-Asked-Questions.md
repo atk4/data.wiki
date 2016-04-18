@@ -20,13 +20,13 @@ Yes. The project lead has been [Framework Lead Developer since 2003](http://near
 
 Also - please take a look at the quality of code in [DSQL](https://github.com/atk4/dsql) which should give you some idea how we plan to proceed with coding.
 
-## How can I help?
-
-We are putting effort into designing this library and making it free (licensed under MIT). You can help us by trying to use it in your project and if you like it - recommending it to others. More information on how to help can be found in main [README.md](/atk4/dataset).
-
 ## How will this project interact with DSQL?
 
 We have designed our own powerful query builder that will be used to put together all the queries internally for your SQL-enabled database engine.
+
+## How can I help?
+
+We are putting effort into designing this library and making it free (licensed under MIT). You can help us by trying to use it in your project and if you like it - recommending it to others. More information on how to help can be found in main [README.md](https://github.com/atk4/dataset#current-status).
 
 ## Will this project support Database vendor "X"?
 
