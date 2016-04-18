@@ -8,6 +8,28 @@ Once library/framework is released and stable it must remain consistent through 
 
 ## Are you starting to write code from scratch?
 
-No. We will use DSQL library (which we wrote ourselves too) for building SQL queries. We are also looking to reuse some goodies from Agile Toolkit Model code ([1](https://github.com/atk4/atk4/blob/develop/lib/Model.php), [2](https://github.com/atk4/atk4/blob/develop/lib/SQL), [3](https://github.com/atk4/atk4/tree/develop/lib/Controller/Data) [Documentation]( http://book.agiletoolkit.org/model.html))
+No. We will use DSQL library (which we wrote ourselves too) for building SQL queries. We are also looking to reuse some goodies from Agile Toolkit Model code ([1](https://github.com/atk4/atk4/blob/develop/lib/Model.php), [2](https://github.com/atk4/atk4/blob/develop/lib/SQL), [3](https://github.com/atk4/atk4/tree/develop/lib/Controller/Data) [Documentation]( http://book.agiletoolkit.org/model.html)). 
 
+## Do you know what you are doing?
 
+Yes. The project lead has been [Framework Lead Developer since 2003](http://nearly.guru/blog/history-of-agile-toolkit). Many concepts that we plan to implement have been roughly implemented before.
+
+## How can I help?
+
+We are putting effort into designing this library and making it free (licensed under MIT). You can help us by trying to use it in your project and if you like it - recommending it to others.
+
+## How will this project interact with DSQL?
+
+We have designed our own powerful query builder that will be used to put together all the queries internally for your SQL-enabled database engine.
+
+## Will this project support Database vendor "X"?
+
+We will add support for MariaDB, SQLite and MongoDB. PostgreSQL, MSSQL, and MemSQL we will include "theoretical" support and will rely on contributors to improve support and provide integration tests.
+
+## Will you include SQL -> Model or Model -> SQL convertors?
+
+They will not be included by default, but there are [3rd party implementation](https://github.com/atk4/atk4-addons/blob/master/dynamic_model/lib/Controller/AutoCreator/MySQL.php) that should be compatible.
+
+## Will there be command-line utility?
+
+No. We believe that code generation is bad. Instead we will work to make sure your business code is clean, simple and short, so that you have to type less. You can use Sublime snippets to save yourself some time.
