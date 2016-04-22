@@ -1,5 +1,8 @@
 ## How is Agile Data different?
 
+With our project we do not strive to be 
+
+
 ### 1. Focus on your Business Models!
 
 Most ORM and ActiveRecord implementations are very closely coupled with your database implementation. You are required to build your "business logic" around your MySQL table structure. This hinders your application flexibility and violates SRP. 
