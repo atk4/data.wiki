@@ -30,7 +30,7 @@ class Model_Client extends Model_User {
 
 ```
 class Model_Item extends atk4\data\Model {
-    private $table = 'item';
+    protected $table = 'item';
     function init() {
         parent::init();
 
@@ -42,7 +42,7 @@ class Model_Item extends atk4\data\Model {
 
 ```
 class Model_Order extends atk4\data\Model {
-    private $table = 'order';
+    protected $table = 'order';
     function init() {
         parent::init();
 
