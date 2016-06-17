@@ -14,7 +14,7 @@ $company->save();
 
 // Create two new clients, one is sole trader, other is limited company
 $client = $company->ref('Client');
-list($john_id, $agile_id) = $m->insert([
+list($john_id, $agile_id) = $m->insertMany([
     ['name'=>'John Smith Consulting','vat_registered'=>false],
     'Agile Software Limited',
 ]);
@@ -22,7 +22,7 @@ list($john_id, $agile_id) = $m->insert([
 // Insert a first, default invoice for our sole-trader
 $john = $company->load($john_id);
 $john_invoices = $john->ref('Invoice');
-$john_invoices->insertInvoice([
+$john_invoices->insert([
     'ref_no'=>'INV1',
     'due_date'=>(new Date())->add(new DateInterval('2w')), // due in 2 weeks
     'lines'=>[
@@ -35,7 +35,7 @@ $john_invoices->insertInvoice([
 $company->ref('Nominal')->insertSubNominal('Sales', 'Discounted');
 
 // Insert our second invoice using set referencing
-$company->ref('Client')->id($agile_id)->refSet('Invoice')->insertInvoice([
+$company->ref('Client')->id($agile_id)->refSet('Invoice')->insert([
     'lines'=>[
         [
             'item_id'=>$john->ref('Product')->insert('Cat Food'),
