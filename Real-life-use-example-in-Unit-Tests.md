@@ -3,6 +3,7 @@ for creating new company record, populating its clients, invoices, payments and 
 information.
 
 ```
+<?php
 // Create a new company
 $company = new Model_Company($db);
 $company->set([
