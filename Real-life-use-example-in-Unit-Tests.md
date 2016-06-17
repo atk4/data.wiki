@@ -5,7 +5,11 @@ information.
 ```
 // Create a new company
 $company = new Model_Company($db);
-$company->set(['name'=>'Test Company 1','type'=>'Limited Company','vat_registered'=>true]);
+$company->set([
+    'name'=>'Test Company 1',
+    'type'=>'Limited Company',
+    'vat_registered'=>true
+]);
 $company->save();
 
 // Create two new clients, one is sole trader, other is limited company
@@ -54,7 +58,10 @@ $hsbc = $john->ref('Account')->set('name','HSBC')->save();
 
 // And each of our invoices will have one new payment
 foreach($john_invoices as $invoice) {
-    $invoice->ref('Payment')->insert(['amount'=>10.20, 'bank_account_id'=>$hsbc]);
+    $invoice->ref('Payment')->insert([
+        'amount'=>10.20,
+        'bank_account_id'=>$hsbc
+    ]);
 }
 
 // Now let's execute report
