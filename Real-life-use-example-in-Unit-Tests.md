@@ -2,8 +2,7 @@ The following example depicts a logic used inside an On-Line Accounting Suite th
 for creating new company record, populating its clients, invoices, payments and other
 information.
 
-```
-<?php
+```php
 // Create a new company
 $company = new Model_Company($db);
 $company->set([
