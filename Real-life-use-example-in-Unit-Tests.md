@@ -160,7 +160,7 @@ Invoice relies on hasOne() to create a relationship with the nominal, therefore 
 
 ref_no and due_date are omitted and therefore default values will be used. When defining 'lines' we are specifying vat_rate and total_net. The total_gross amount is automatically calculated before saving.
 
-I've used insert() method to quickly create new Product and new Service. Both of those models are extending 'Model_Item', so they are both OK to be specified for item_id in the invoice line. 
+I've used insert() method to quickly create new Product and new Service. Both of those models are extending 'Model_Item', so they are both OK to be specified for item_id in the invoice line. Because we only specify non-array argument to Invoice, then it will assume that we have specified a $title_field only, and keep all the other fields to their default values.
 
 ```php
 // Next we create bank account
