@@ -1,28 +1,156 @@
-When you design application, there are "business models" and "tables in SQL". A more correct terms that are used in industry are "Domain Model" and "Persistence Model". 
+Some relevant points from the philosophy section:
+* Business logic should be database-agnostic
+* Persistence should be declarative
+* Impedance Mismatch
 
-The reality is that often those two are [designed differently](https://en.wikipedia.org/wiki/Object-relational_impedance_mismatch). If you try to use your "tables" as your "Domain Model", your application logic starts to rely on your database too much. Next time you change a field you will have to rewrite half of your application because of that.
+A good application separates code into 3 piles:
 
-A conclusion is that [DM] and [PM] are independent. Luckily we came up with a great way how you can design your business logic and link it with your tables.
+ 1. business logic
+ 2. persistence (business logic talking with database)
+ 3. presentation (business logic talking with user)
 
-## Always think about Business Models first
+Agile Data provides you with a framework to follow in #1 and #2.
 
-Create a new model that represents person, or business entity. In my example I'll use "User". 
+## Design Business Logic first
+
+Your business logic is object-oriented. Forget about database and tables and think in terms of logical entities. Here is my example:
+
+ - Company
+ - User
+ - Invoice
+   - Sales Invoice
+   - Purchase Invoice
+ - Payment
+   - Payment In
+   - Payment Out
+ - Contact
+   - Client
+   - Supplier
+ - Address
+
+I make use of inheritance to avoid code duplication and I'm following my business needs very closely. I'm using Agile principles to get the basic code done.
 
 ```
 class Model_User extends \atk4\data\Model
 {
-    private $table = 'user';
-    function init() {
+    public $table = 'user';
+    function init()
+    {
+        parent::init();
+
+        $this->addFields(['name', 'surname', 'email']);
+    }
+}
+
+class Model_Company extends \atk4\data\Model
+{
+    public $table = 'company';
+    function init()
+    {
         parent::init();
 
         $this->addField('name');
-        $this->addField('surname');
-        $this->addField('email');
-
-        $this->addField('type')->enum(['client', 'admin']);
     }
 }
 ```
+
+Documentation Links:
+ - $table - declares desired name of the main table / collection when persisting
+ - addField(), addFields() - define regular fields
+
+### Model Extending and Conditioning
+
+In my case, some models will work with a more specific type of records. Let's describe "Contact" and "Client":
+
+```
+class Model_Contact extends \atk4\data\Model
+{
+    public $table = 'contact';
+    function init()
+    {
+        parent::init();
+
+        $this->addField('name');
+        $this->addField('type', ['enum'=>['client','supplier']]);
+    }
+}
+class Model_Client extends Model_Contact
+{
+    function init()
+    {
+        parent::init();
+        $this->addCondition('type', 'client');
+    }
+}
+```
+
+Documentation:
+ - addCondition(); - restrict scope of the model by enforcing conditions
+
+### Relationships
+
+Describe the relationship between various models of our logic:
+
+```
+add to Model_User::init()
+
+    $this->hasMany('Companies', ['Model_Company', 'their_field'=>'owner_user_id']);
+
+add to Model_Company::init();
+
+    $this->hasOne('owner_user_id', 'Model_User');
+```
+
+Documentation:
+ - hasMany()
+ - hasOne()
+
+### Joined Tables
+
+To avoid duplication in our database, we see that Invoice and Payment documents contain a lot in common. We have made a decision to properly arrange that inside database as well as in code:
+
+```
+abstract class Model_Document extends atk4\data\Model 
+{
+    public $table = 'document';
+    function init()
+    {
+        parent::init();
+
+        $this->addFields(['ref_no', 'doc_date']);
+
+        $this->addField('from_contact_id', ['system'=>true]);
+        $this->addField('to_contact_id', ['system'=>true]);
+    }
+}
+
+class Model_Invoice extends Model_Document
+{
+    function init()
+    {
+        parent::init();
+        $inv = $this->join('invoice.document_id');
+        $inv->addFields(['total_gross', 'total_net', 'total_vat']);
+    }
+}
+
+class Model_Invoice_Sale extends Model_Invoice
+{
+    function init()
+    {
+        parent::init();
+        $this->hasOne('client', 
+
+
+        $inv->addFields(['total_gross', 'total_net', 'total_vat']);
+    }
+
+}
+```
+
+
+
+
 
 Your application however would have different functionality for those 2 types of users: "Client" and "Admin". Forgetting your database structure and focusing only on your Domain Model, let's design two new classes:
 
