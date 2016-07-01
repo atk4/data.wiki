@@ -1,3 +1,87 @@
+In application design, specifically for a large enterprise apps, the ability to separate business logic from persistence logic is essential.
+
+Some of the approaches solve the prolbem by creating in-memory model and then defining custom queries for each entity to save, load, update or delete from the database. In practice this approach is tedious, prone to errors and very inefficient.
+
+Agile Data offers the more universal approach.
+
+## Persistence Drivers
+
+A class 'Persistence' defines a common logic and interface that is then extended thtrough the number of other classes:
+
+ - Persistence
+    - Persistence_SQL
+    - Persistence_Array
+    - Persistence_MongoDB
+    
+The persistence drivers are designed to handle interpretation of your business logic (fields, joins, expressions, etc) and converting those into queries for a specific database vendor.
+
+The capabilities of a driver include ability to store, update or fetch data on recod-by-record level as well as handling exceptions.
+
+### Adding New Persistence
+
+Typically you only need one persistence which you can share globally throughout your project. Here is example how you can create Array-based persistence:
+
+    $ar = [];
+    $db_array = new atk4\data\Persistence_Arary($ar);
+
+The actual array will be passed as a reference and updated as you operate. Let's create a model and do some work with it:
+
+    $m = new Model($db_array, 'user');
+    $m->addFields(['name','email']);
+    
+    $m['name'] = 'John';
+    $m['email'] = 'john@example.com';
+    $m->save();
+    
+    var_Dump($ar);  
+    // will give you ['user'=>[ 1=>['name'=>'John','email'=>'john@example.com'] ]]
+    
+The way how I have defined Model above is called "inline definition" - it wasn't done through a class and I simply constructed a quick model on the fly. A better way is if you define your business
+logic first then use the model:
+
+    $m = new Model_User($db_array);
+    
+    $m->set(['name'=>'Joe', 'surname'=>'Blogs']);
+    $m->save();
+    
+    
+### Connecting to SQL
+
+Next continue your code to create a different persistance, this time using SQL. I'll be using in-memory SQLite, but you can also use MySQL.
+
+    $db_sqlite = new atk4\data\Persistence_SQL('sqlite::memory:');
+
+    // using connect()
+    $db_mysql = atk4\data\Persistence::connect(   // see PDO for DSN format
+        'mysql:host=localhost;dbname=test',
+        'root', 'root'
+    );
+
+As you have probably guessed, you can now create new instance of the model and save it into SQL:
+
+    $m = new Model_User($db_sqlite);
+    
+    $m->set(['name'=>'Joe', 'surname'=>'Blogs']);
+    $m->save();
+
+Agile Data is designed from the ground-up to work with multiple persistances. You get to decide where you persist your model data and Agile Data will optimize queries for you.
+
+
+### Moving model betwen persistences
+
+TODO: (this is not implemented yet)
+
+    $m = new Model_User($db_sqlite);
+    $m->load(1);
+    $m_array = $m->saveInto($db_array);
+
+
+-----------
+
+
+# THE REST OF THIS DOC IS OBSOLETE
+
+
 We offer you ability to tweak how your Business Models are stored.
 
 So far you know that model definition contains `$table` property and that we use the `$db` object's "add" method to create instance of an object. The reason why we do that is to "link" this Model with that specific database connection:
