@@ -95,7 +95,10 @@ Describe the relationship between various models of our logic:
 ```
 add to Model_User::init()
 
-    $this->hasMany('Companies', ['Model_Company', 'their_field'=>'owner_user_id']);
+    $this->hasMany(
+        'Companies', 
+        ['Model_Company', 'their_field'=>'owner_user_id']
+    );
 
 add to Model_Company::init();
 
@@ -120,13 +123,20 @@ abstract class Model_Document extends atk4\data\Model
         parent::init();
 
         $this->addFields(['ref_no', 'doc_date']);
-        $this->addField('doc_type', ['enum'=>['invoice','payment']];
+        $this->addField(
+            'doc_type',
+            ['enum'=>['invoice','payment']]
+        );
 
-        $this->addField('from_contact_id', ['system'=>true]);
-        $this->addField('to_contact_id', ['system'=>true]);
+        $this->addFields([
+            ['from_contact_id', 'system'=>true],
+            ['to_contact_id', 'system'=>true]
+        ]);
     }
 }
 ```
+
+In my code above I have used different ways to define fields. You can pick the format that you like best or that is more suitable for your current case.
 
 I have declared Model_Document as abstract and it won't be used on it's own. It is a useful object to extend when I'll be defining Model_Invoice and Model_Payment.
 
@@ -155,7 +165,6 @@ class Model_Invoice extends Model_Document
 }
 ```
 
-### Expressions defined through relatios
 
 Invoice essentialy is an extension ot the Document, but it needs to store more fields, such as 'total_net' and 'total_vat'. Those fields are declared in a separate table 'invoice' that has a foreign key 'document_id'.
 
@@ -166,6 +175,11 @@ I have also added an Expression - which is a read-only field that is calculated 
 Documenattion:
  - Join
  - Expression
+
+
+### Expressions defined through relatios
+
+Relations describe how two independent models relate to each-other but in conjunction with Expressions they can pull and consolidate data from related entries for you. This is always done in the database - meaning the Queries will be modified as required:
 
  
 ```
@@ -184,7 +198,7 @@ class Model_Invoice_Sale extends Model_Invoice
 
 I am linking Invoice_Sale with Client here (and not on the deeper level) because this is a logical relation and this is how my application will operate.
 
-Calling hasOne() returns a special relation object that can be used for "importing" certain fields from Client and defines them as Expression in my invoice. In this case I'm defining 'contact' expression that will feature a sub-select fetch from the Client.
+Calling hasOne() returns a special relation object that can be used for "importing" certain fields from Client and defines them as Expression in my invoice. In this case I'm defining 'contact' expression that will feature a sub-select fetch of clent's name.
 
 I also want my "Client" model to have relationship to Invoices:
 
@@ -196,6 +210,8 @@ add to Model_Client::init()
     $inv->addField('total_sales', ['aggregate'=>'sum', 'field'=>'total_gross']);
 ```
 
-Here I have used one-to-many relationship to declare aggregate expression. The 'total_sales' of a client will be expressed as a sub-select that sums up 'total_gross' amounts of all the invocies.
+Here I have defined one-to-many relationship and then declared aggregate expression. The 'total_sales' of a client will be expressed as a sub-select that sums up 'total_gross' amounts of all the invocies, that belong to a corresponding client.
 
-I must note that Expressions are working exactly as regular fields and the above code will correctly use my vat+net formula.
+I must note that Expressions are composable - they can rely on other expressions and they behave as a regular fields with exception that you cannot modify them.
+
+
