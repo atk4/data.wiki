@@ -188,7 +188,10 @@ class Model_Invoice_Sale extends Model_Invoice
     function init()
     {
         parent::init();
-        $rel = $this->hasOne('client', ['Model_Client', 'our_field'=>'from_contact_id']);
+        $rel = $this->hasOne(
+            'client',
+            ['Model_Client', 'our_field'=>'from_contact_id']
+        );
         $rel->addFields(['contact'=>'name']);
 
     }
@@ -206,8 +209,14 @@ I also want my "Client" model to have relationship to Invoices:
 ```
 add to Model_Client::init()
 
-    $inv = $this->hasMany('Invoices', ['Model_Invoice_Sale', 'their_field'=>'from_contact_id']);
-    $inv->addField('total_sales', ['aggregate'=>'sum', 'field'=>'total_gross']);
+    $inv = $this->hasMany(
+        'Invoices',
+        ['Model_Invoice_Sale', 'their_field'=>'from_contact_id']
+    );
+    $inv->addField(
+        'total_sales', 
+        ['aggregate'=>'sum', 'field'=>'total_gross']
+    );
 ```
 
 Here I have defined one-to-many relationship and then declared aggregate expression. The 'total_sales' of a client will be expressed as a sub-select that sums up 'total_gross' amounts of all the invocies, that belong to a corresponding client.
