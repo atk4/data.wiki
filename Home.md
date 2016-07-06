@@ -2,8 +2,8 @@
 
 Here are some articles and items that are up for public discussion. Read then talk with others on Gitter.im.
 
- [SQL Action Matrix](SQL Action Matrix) - how queries are constructed for different actions()
- [Hooks](Hooks) - which hooks are needed and what are the parameters
+ - [SQL Action Matrix](SQL Action Matrix) - how queries are constructed for different actions()
+ - [Hooks](Hooks) - which hooks are needed and what are the parameters
 
 
 ## Older Info (obsolete and to be moved into Documentation)
