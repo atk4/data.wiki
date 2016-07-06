@@ -1,4 +1,12 @@
-# Agile Data - Domain Model and Persistance framemwork
+# Developer Wiki
+
+Here are some articles and items that are up for public discussion. Read then talk with others on Gitter.im.
+
+ [SQL Action Matrix](SQL Action Matrix) - how queries are constructed for different actions()
+ [Hooks](Hooks) - which hooks are needed and what are the parameters
+
+
+## Older Info (obsolete and to be moved into Documentation)
 
 Agile Data is a unique library that enforces correct design of Business Logic in your PHP
 application and handles persistence (interaction with database) in flexible and scalable way.
@@ -13,24 +21,6 @@ application and handles persistence (interaction with database) in flexible and 
  - [Query Building](https://github.com/atk4/dataset/wiki/Query-Building) - Build an execute complex multi-row queries mapped from your Business Models [PM].
  - [Unit-testing](https://github.com/atk4/dataset/wiki/Unit-Testing) - Business Models can be decoupled from persistence layer for efficient Unit Testing [DM].
  - [Aggregation and Reports](https://github.com/atk4/dataset/wiki/Aggregaation-and-Reports) - Support report generation techniques, aggregation and unions for your Business models [DM].
-
-
-## Our design goals are: (old list)
-
- - Design around existing challenges in ORM, ActiveRecord and SQL Builders.
- - Come up with a clean concept before coding.
- - Implementation must be simple for new developers and powerful enough for seasoned geeks.
- - Educate developers on efficient database use instead of resorting to "hacks" (pre-fetching etc).
- - Any Query. Should be usable with any database schema and produce any request.
- - PDO/SQL Vendor support as well as NoSQL vendor support.
- - Take full advantage of Vendor features where possible (sub-queries, derived query, expressions)
- - Never execute hidden queries.
- - Keep low overheads. Small code footprint.
- - Allow to fully separate "Business Models" from "Persistence logic".
- - Provide reliable way to Unit-test Business Logic and all operations without need of default database.
- - Minimum requirements, PHP 5.5+.
- - Full unit test coverage, standard compliance, detailed documentation.
- - License under MIT.
 
 
 ## Links
