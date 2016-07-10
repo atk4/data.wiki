@@ -7,6 +7,7 @@ THIS ARTICLE IS WORK IN PROGRESS. YOU ARE WELCOME TO MODIFY IT OR ADD BELOW.
 
 Yii2 References:
  - http://www.yiiframework.com/doc-2.0/guide-start-databases.html
+ - https://github.com/yiisoft/yii2/tree/master/framework/db
 
 ## Scope of functionality
 
