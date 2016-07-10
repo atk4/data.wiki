@@ -169,3 +169,31 @@ $RegionalPart->join('eop_platform', 'Platform_Id')
 
 which saves you a lot of typing and helps you avoid errors as it will also import necessary
 conditions.
+
+## Scopes
+
+Yii framework used concept 'scope' to limit accessible records. Agile Data does not implement 'scope' as a separate concept, but addConditon() and ability to extend models offer a much more powerful alternative:
+
+``` php
+class Model_AffordableItem extends Model_Item {
+    private $current_user_id; 
+    function init() {
+        parent::init();
+        
+        $this->addExpression('cost', '[discount]*[price]);
+
+        $cu = new Model_User($this->persistence);
+        $cu->withId($this->current_user_id);
+        $this->addCondition(
+            '[cost]<=[money]',
+            ['money'=>$cu->action('field', ['balance'])]
+        );
+    }
+}
+
+// How to show only items that current user can afford with a single SQL query?
+
+$item_list = new Model_AffordableItems($db, ['current_user_id', $logged_in_user_id]);
+```
+
+``` 
