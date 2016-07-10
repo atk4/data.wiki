@@ -105,3 +105,67 @@ although a better practice in Agile Data would be:
 ``` php
 $UserStock = (new Model_Tenant($db))->load($this->tenant)->ref('Stock');
 ```
+
+## Complex Queries
+
+http://www.yiiframework.com/wiki/826/yii2-query-build-for-complexity-sql/
+
+DSQL is much more practical when it comes to complex expressions. The similar logic can be built easily in Agile Data and DSQL:
+
+### Expression templates
+
+``` php
+// Yii2
+$e = new Expression("if(t.Status_Id in ($excludeStatus),'No',
+    if(t.Version <> 1,
+    if(DATE_ADD(CURDATE(),INTERVAL m.Approved DAY)>p.New_Version_Due_Date and IsNULL(Forecast_Qty),'Yes','No'),
+    if(DATE_ADD(CURDATE(),INTERVAL m.Approved DAY)>p.Mass_Lock_Due_Date and IsNULL(Forecast_Qty),'Yes','No')
+    ))");
+
+// Agile Data
+$e = new \atk4\DSQL\Expression("if(t.Status_Id in ([excludeStatus]),'No',
+    if(t.Version <> [version],
+    if(DATE_ADD(CURDATE(),INTERVAL m.Approved DAY)>p.New_Version_Due_Date and IsNULL(Forecast_Qty),'Yes','No'),
+    if(DATE_ADD(CURDATE(),INTERVAL m.Approved DAY)>p.Mass_Lock_Due_Date and IsNULL(Forecast_Qty),'Yes','No')
+    ))", [$exclude_status_expression, $version_int]);
+```
+
+The expression can then be used inside query:
+
+``` php
+// Agile Data
+$RegionalPart->action('select')->field($e, 'FO_Due');
+```
+
+Points to note:
+ - Expressions can be nested
+ - Expressions can contain parameters that will properly map into PDO parameters
+ - Expressions can be used in any part of the query.
+
+More importantly, you can use expression inside your models too:
+
+``` php
+$RegionalPart->addExpression('FO_Due', $e);
+```
+
+Which makes this expression a regular field. 
+
+
+### Joins
+
+You can define Joins inside a model:
+
+$RegionalPart->join('eop_status', 'Status_Id')
+    ->addField('Status', 'Status_Description');
+
+$j_p = $RegionalPart->join('eop_part', 'Part_Id');
+$j_p->join('eop_platform', 'Platform_Id')
+    ->addFields(['Platform_Status_Id', 'Platform_Sales_Kpcs']);
+
+However if you already have a basic model implementing "Platform" you can do this:
+
+$RegionalPart->join('eop_platform', 'Platform_Id')
+    ->importModel('Platform');
+
+which saves you a lot of typing and helps you avoid errors as it will also import necessary
+conditions.
