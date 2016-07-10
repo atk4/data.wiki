@@ -16,12 +16,14 @@ Agile Data only focuses on data interaction and does not offer any functionality
 
 A model implementation in Agile Data is similar to Active Record in Yii although there are quite a few important differences. I'll start with similarities:
 
-    // Yii2
-    namespace app\models;
-    use yii\db\ActiveRecord;
-    class Country extends ActiveRecord { }
+``` php
+// Yii2
+namespace app\models;
+use yii\db\ActiveRecord;
+class Country extends ActiveRecord { }
 
-    $countries = Country::find()->orderBy('name')->all();
+$countries = Country::find()->orderBy('name')->all();
+```
 
 Agile Data is not very specific about namespaces, so you can use any. Also generally you would prefix your class with "Model_":
     
