@@ -196,4 +196,57 @@ class Model_AffordableItem extends Model_Item {
 $item_list = new Model_AffordableItems($db, ['current_user_id', $logged_in_user_id]);
 ```
 
-``` 
+## Iterating References
+
+Suppose you need to set "free_shipping" to 'true' for all VIP clients. Traditionally you would do this:
+
+``` php
+// Yii
+$ar = Model::Client()->with('is_vip', 1)->findAll();
+foreach ($ar as $item) {
+  $subItem = $item->settings; // related model containing settings
+  $subItem->free_shipping = 1;
+  $subItem->save(false); 
+}
+```
+
+With traditional ORMs this generates bunch of queries:
+ - one big query to fetch all VIP IDs (lazy loading)
+ - when traversing into 'settings' the data is loaded for both 'item'
+ - when accessing free_shipping, data is loaded for 'settings'
+ - calling save data is saved.
+
+So with 20 VIP clients you're looking at:
+ - one query that retrieves 20 IDs
+ - 20 read queries that fetch ALL client data
+ - 20 read queries that fetch ALL settings data
+ - 20 update queries (I hope they will be updating only single field, no tryin to update all)
+
+in Agile Data you can do that in one query that implies exactly the same logic:
+
+``` php
+$ar = new Model_Client($db);
+$ar->addCondition('is_vip', true);
+$settings = $ar->ref('settings');
+
+$settings->action('update')->set('free_shipping', 1)->execute();
+```
+
+If you are insisting on doing it on record-by-record basis, you can do this:
+
+``` php
+$ar = new Model_Client($db);
+$ar->addCondition('is_vip', true);
+$settings = $ar->ref('settings')->onlyFields(['free_shipping']);
+
+foreach($settings as $subItem) {
+    $subItem['free_shipping'] = 1;
+    $subItem->save();
+}
+```
+
+So with 20 VIP clients you're looking at:
+ - one query that retrieves only 2 fields from 20 records
+ - 20 update queries that only change free_shipping
+
+Either way Agile Data reduces number of queries, size of retrieved data or amount of updated columns.
