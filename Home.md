@@ -4,6 +4,7 @@ Here are some articles and items that are up for public discussion. Read then ta
 
  - [SQL Action Matrix](SQL Action Matrix) - how queries are constructed for different actions()
  - [Hooks](Hooks) - which hooks are needed and what are the parameters
+ - [Use of branches](Use-of-branches) - On release policy, branches and to help you decide which version to use.
 
 
 ## Older Info (obsolete and to be moved into Documentation)
@@ -26,5 +27,4 @@ application and handles persistence (interaction with database) in flexible and 
 ## Links
 
 - [Reinventing the faulty ORM concept. (+sub-queries, joins, data-sets, events, active record and n+1 problem)](https://www.reddit.com/r/PHP/comments/4f2epw/reinventing_the_faulty_orm_concept_subqueries/)
-
 
