@@ -18,7 +18,7 @@ This branch may be deleted and re-created, so if you run into conflicts fast-for
 History in 'experimental' branch will contain various un-squished merges.
 
 ### legacy version branches
-While software is in early development, version tags for releases start with 0 (0.3, 0.4, etc). Once we achieve stability, we will maintain major / minor releases through dedicated branches.
+While software is in early development, version tags for releases start with 0 (0.3, 0.4, etc). Once we achieve stability, we will maintain major / minor releases through dedicated branches (1.0, 1.1, 1.2 etc)
 
 ## Sample Release Timeline and branch use
 
