@@ -3,16 +3,19 @@ A while ago I made a Reddit post trying to understand developer frustration with
 Agile Data is not an MVC framework. It is designed to solve a very realistic developer pain. It will give you a way to better express your business requirements in object-oriented PHP. It can be used alongside any MVC/MVP framework of your choice - Laravel, CakePHP, Symfony substituting native ORM/DataBuilder classes.
 
 **1. Scalability over Performance**
+
 Many confuse "performance" with "scalability". Using lightweight solutions can help your application respond faster on your low-tier droplet. Scalability can be a bit slower with the basic requests, but it performs just as fast when you have 150+ SQL tables and millions of records to operate with.
 
 Agile Data focuses on scalability first.
 
 **2. Short over Long**
+
 I generally dislike that enterprise-grade frameworks such as Doctrine ask you to write a lot of code to achieve even simplest things. I think that it is possible to address complex business requirements with a simple-to-read code. Things could be more .. eloquent.
 
 Agile Data uses a simple syntax to solve complex tasks.
 
 **3. Embrace NoSQL**
+
 Your current alternatives today are either to use QueryBuilder with SQL vendor or use basic ORM (or active record) with NoSQL. All the PHP developers I have talked about said that they are unlikely to change all of it database but they can see how storing some models in NoSQL can benefit them (such as Activity Log).
 
 They also said that they are not willing to sacrifice SQL features and expressiveness just for this abstraction and they still want to use 5 sub-selects, 10 joins, custom IF-logic and conditions in their queries. 
@@ -20,6 +23,7 @@ They also said that they are not willing to sacrifice SQL features and expressiv
 Agile Data abstracts Database access without sacrificing SQL features, allowing you to work cross-vendor.
 
 **4. Designed as Open-Source from day 1**
+
 While refactoring, I and few contributors followed best practices used in large open-source projects. Create and approve features through PRs. Unit-test first. Low dependencies. 95% code coverage goal. Documentation in "RST". Follow style and coding standards. 
 
 My project is mainly inspired by a previous generation code which I wrote in 2011 which have been part of my other framework (Agile Toolkit), (downloaded over 30K times and used in many big SaaS projects).
