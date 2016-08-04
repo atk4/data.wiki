@@ -1,6 +1,6 @@
 in old ATK we had a 'mandatory' flag that would require UI element to fail if user would leave entry empty. It has been a place of confusion, so this article is a proposal how to implement this in Agile Data:
 
-## Cases to consider:
+# Cases to consider:
 
 UI framework presents a form with "name" field. User leaves field empty and hits save. Should operation be successful if "name" field is marked as mandatory?
 
