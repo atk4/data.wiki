@@ -30,3 +30,7 @@ Trickier cases:
  - AD to only reject NULL for mandatory fields.
  - UI form reads $field->mandatory flag and invokes necessary validation
  - Validation framework can perform further validation (e.g. non-empty string, or non-zero)
+
+# Disagree? Willing to discuss?
+
+Please tell us before we started implementing. Visit our Chat.
