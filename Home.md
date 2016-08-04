@@ -1,6 +1,9 @@
 # Developer Wiki
 
-Here are some articles and items that are up for public discussion. Read then talk with others on Gitter.im.
+Our Wiki is used to discuss concepts proposals, 
+
+
+Here are some articles and items that are up for public discussion. Read then talk with others on [Gitter.im](http://gitter.im/atk4/data)
 
  - [SQL Action Matrix](SQL Action Matrix) - how queries are constructed for different actions()
  - [Hooks](Hooks) - which hooks are needed and what are the parameters
