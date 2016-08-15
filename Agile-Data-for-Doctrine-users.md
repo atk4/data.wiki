@@ -47,6 +47,32 @@ Although they may appear similar to Associations, Relations in Agile Data are qu
  - Conditions can use data of an active record
  - Traversing Relation always generates a new Model
 
+To illustrate, suppose you have 3 models:
+
+ - User
+ - System
+ - UserSystemAccess
+
+User relates to UserSystemAccess (one to many) but does not know anything about System and vice versa. In Agile Data you can write:
+
+```
+$user->load(10);
+$user_sytems = $user->ref('UserSystemAccess')->ref('system_id');
+```
+
+This is called deep traversal and will return object of a model 'System' that has inline condition:
+
+ - where user_system_access_id in (select id from user_system_access where user_id = 10)
+
+## Expressions
+
+Agile Data is perfectly capable when operating around expressions. The above example was using expression to define values for "user_system_access_id" without actually loading list of IDs. Similarly, expressions can be used in many other places, such as when inserting records.
+
+```
+$m = new Model_User($db);
+$m['country_id'] = new Model_Country($db)->addCondition('name','UK')->action('field', ['id']); 
+```
+
 # Workflow
 
 ## Defining Database Structure
