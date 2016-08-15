@@ -36,6 +36,17 @@ Once the condition is added to the model object, it cannot be used to save, upda
 
  - ref: http://stackoverflow.com/questions/25098027/can-i-specify-default-conditions-in-doctrine-queries
 
+## Relations
+
+Although they may appear similar to Associations, Relations in Agile Data are quite different.
+
+ - Relation is always defined between entities (never between tables)
+ - Relations are designed around "business logic" rather than "foreign keys in the database"
+ - Two Models can have many various relations
+ - Relations can add Conditions for destination Model
+ - Conditions can use data of an active record
+ - Traversing Relation always generates a new Model
+
 # Workflow
 
 ## Defining Database Structure
