@@ -70,7 +70,7 @@ Agile Data is perfectly capable when operating around expressions. The above exa
 
 ```
 $m = new Model_User($db);
-$m['country_id'] = new Model_Country($db)
+$m['country_id'] = $m->ref('country_id')
     ->addCondition('name','UK')
     ->action('field', ['id']); 
 $m->save();
@@ -78,7 +78,7 @@ $m->save();
 
 The save() will perform single query: `insert into user (.., country_id) values (.., select id from country where name="UK")) `
 
-
+While similar can be achieved Doctrine_Expression, the action() will imply some important conditions or joins into sub-query to maintain data integrity.
 
 # Workflow
 
