@@ -70,8 +70,15 @@ Agile Data is perfectly capable when operating around expressions. The above exa
 
 ```
 $m = new Model_User($db);
-$m['country_id'] = new Model_Country($db)->addCondition('name','UK')->action('field', ['id']); 
+$m['country_id'] = new Model_Country($db)
+    ->addCondition('name','UK')
+    ->action('field', ['id']); 
+$m->save();
 ```
+
+The save() will perform single query: `insert into user (.., country_id) values (.., select id from country where name="UK")) `
+
+
 
 # Workflow
 
