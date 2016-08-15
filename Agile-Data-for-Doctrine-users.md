@@ -44,3 +44,32 @@ You normally don't reverse-engineer the schema in Agile Data but are asked right
 
 Multiple business models can use the same table, without a common ancestor. When extending model you can even specify a different table. 
 
+## CRUD operations
+
+Once your model object is associated with Persistence, you can re-use it to load various records:
+
+```
+$m = new Model_User($db);
+$m->load(3);
+$m->set('name', 'John');
+$m->save();
+
+$m->load(5)->delete();
+
+$m->addCondition('is_vip', true);
+$m->loadAny();
+var_dump($m->get());
+```
+
+## Inline definitions
+
+Agile Data is unique in allowing you to create on-the-fly definitions for your Models. This can be used by developer for data integrity:
+
+```
+$m = new Model_User($db);
+$m->addCondition('is_confirmed', true);
+$m->loadBy('email', $email);
+$m->verifyPassword($password);
+```
+
+and is extensively used by Relations.
