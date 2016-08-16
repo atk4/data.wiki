@@ -1,8 +1,10 @@
-Agile Data offers a similar feature set to that of Doctrine-ORM, this document will explain how to transition.
+This document explains Agile Data concepts using similarities from Doctrine-ORM. 
+
+Agile Data and Doctrine are both designed to abstract database access, deal with impedance mismatch, persistence separation and extension implementation (e.g. Sortable).
 
 # Overview
 
-Model in Agile Data is somewhat similar to Entity, but with a more flexible / loose implementation of Inheritance mapping (see joins below). Model is a simple class that functions like an associative array:
+Model in Agile Data is a base class that Entities must extend. Objects of a Model class can be used similar to associative array:
 
 ```
 $m['name'] = "John";
@@ -12,7 +14,7 @@ $m['name'] = "John";
 $m->set('name', 'John');
 ```
 
-Each model defines method `init()` that is called when Model is associated with a specific `Persistence` (SQL, Array or REST). The job of `init()` method is to define the following:
+Each model defines method `init()` that is called when Model is associated with a specific `Persistence` (SQL, Array or REST). The `init()` method will define the following:
 
  - Field - defines Fields and their parameters (such as mapping, type, default values)
  - Join - defines how to join tables for CRUD operations
@@ -23,16 +25,20 @@ using Model methods (addField, join, addCondition, addHook). Those methods may u
 
  - Persistence_Array - addField() creates new object of 'Field' class.
  - Persistence_SQL - addFiled() creates new object of 'Field_SQL' class, which knows a bit more about SQL.
+ - Join_Array - implements join between static in-memory arrays.
+ - Join_SQL - implement join inside queries.
 
-Conditions and Hooks don't create a new object but are stored as an array internally inside Model. I must note that once model is associated with persistence, it cannot be detached. There is a mechanism, however, allowing you to persist associated model elsewhere.
+Conditions and Hooks don't create a new object but are stored as an array internally inside Model. I must note that once model is associated with persistence, it cannot be detached.
 
 Models are mutable and while some operations can be reversed, others cannot (by design).
 
+Associating Model with SQL-capable persistence can unlock some extensions such as 'Expressions' or 'Transactions'. There is also concept for 'Actions', and supported actions may vary depending selected persistence engine.
+
 ## Conditions and Data Sets
 
-The Model supports permanent conditions for your entities. This operation limits which records Model can load from Persistence. The set of all those "loadable records" is called DataSet and is a core feature of Agile Data.
+The Model supports permanent conditions for your entities. This operation limits which records Model can load from Persistence. The set of all those "loadable records" is called DataSet and is a unique feature of Agile Data.
 
-Once the condition is added to the model object, it cannot be used to save, update, delete or execute other operations outside of records outside the new DataSet for safety reasons.
+Once the condition is added to the model object, you won't be able to save, update, delete or execute other operations on records outside the DataSet (for safety reasons).
 
  - ref: http://stackoverflow.com/questions/25098027/can-i-specify-default-conditions-in-doctrine-queries
 
@@ -41,13 +47,48 @@ Once the condition is added to the model object, it cannot be used to save, upda
 Although they may appear similar to Associations, Relations in Agile Data are quite different.
 
  - Relation is always defined between entities (never between tables)
+ - Relations can exist between different presistencies (SQL to Mongo)
  - Relations are designed around "business logic" rather than "foreign keys in the database"
- - Two Models can have many various relations
+ - There may be many relations between two models at the same time
+
+Relations can be defined inside the `init()` method or even in-line. Each relation has a unique name, which must be specified while traversing.
+
+```
+$user->hasMany('Order');
+$order = $user->ref('Order');
+```
+
+## Cardinalities and Traversal
+
+Agile Data never operates with the arrays of entities or collections. It relies on "DataSet" and in-line "Conditions" to describe a set of "Related" entities through a DataSet. In my last example both $user and $order are models. If user has an Active record, then DataSet of $order will be conditioned to the orders of that specific user. 
+
+If `$user` does not have an active record selected, then DataSet of `$order` will match all orders that correspond to the DataSet of a `$user`.
+
+```
+$vip_users = new Model_User($db);
+$vip_users->addCondition('is_vip', true);
+$vip_orders = $vip_users->ref('Order');
+```
+
+Defining one relation can re-use other relations:
+
+```
+$user->addRelation('ExpiredOrder', function($m){
+    return $m->ref('Order')->addCondition('is_expired', true);
+});
+```
+
+To summarise:
+
  - Relations can add Conditions for destination Model
  - Conditions can use data of an active record
  - Traversing Relation always generates a new Model
 
-To illustrate, suppose you have 3 models:
+By default, there are 'hasOne' and 'hasMany' relations, but you can introduce new relation classes.
+
+## Many to Many
+
+Agile data does not really need many diverse types of relationships, and can survive with just the two basic ones. To illustrate how many-to-many would work, suppose you have 3 models:
 
  - User
  - System
@@ -57,16 +98,16 @@ User relates to UserSystemAccess (one to many) but does not know anything about 
 
 ```
 $user->load(10);
-$user_sytems = $user->ref('UserSystemAccess')->ref('system_id');
+$user_sytems = $user->ref('UserSystemAccess')->addCondition('role', 'admin')->ref('system_id');
 ```
 
 This is called deep traversal and will return object of a model 'System' that has inline condition:
 
- - where user_system_access_id in (select id from user_system_access where user_id = 10)
+ - where user_system_access_id in (select id from user_system_access where user_id = 10 and role='admin')
 
 ## Expressions
 
-Agile Data is perfectly capable when operating around expressions. The above example was using expression to define values for "user_system_access_id" without actually loading list of IDs. Similarly, expressions can be used in many other places, such as when inserting records.
+Agile Data is perfectly capable when operating around expressions. The above example was using expression to define values for "user_system_access_id" without actually loading list of IDs. Similarly, expressions can be used in many other places, such as when inserting records:
 
 ```
 $m = new Model_User($db);
@@ -78,7 +119,29 @@ $m->save();
 
 The save() will perform single query: `insert into user (.., country_id) values (.., select id from country where name="UK")) `
 
-While similar can be achieved Doctrine_Expression, the action() will imply some important conditions or joins into sub-query to maintain data integrity.
+While similar can be achieved with Doctrine_Expression, the action() will imply some important conditions or joins into sub-query to maintain data integrity.
+
+## Actions
+
+Models in Agile Data offer much more than just CRUD operations. Calling `$model->action` will return an Expression or Query that can be used for many things like aggregating:
+
+```
+$total_vip_orders = $vip_users->ref('Order')->action('fx', ['sum', 'total'])->getOne();
+```
+
+Actions can also be used to define "virtual" aggregate fields. If you read documentation on [aggregate fields in Doctrine](http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/cookbook/aggregate-fields.html) it first introduces a way how to calculate account balance using DQL. Just like my example above, DQL can be used to calculate total of all orders for a specific case.
+
+Agile Data allows you to convert your "action" inside an aggregate field:
+
+```
+$user->addExpression('total_orders')->set($user->refLink('Order')->action('fx', ['sum', 'total']));
+
+$user->load(123);
+echo $user['total_orders'];
+```
+
+
+
 
 # Workflow
 
