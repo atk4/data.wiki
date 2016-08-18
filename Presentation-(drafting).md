@@ -95,8 +95,7 @@ Query Building is a way to go! But building queries is hard. Data Mapper to buil
  - now we can abstract and simplify things
  - tweak our final query - create group by for a report.
 
-## More connectivity
-
+## More Examples
 
  - Entity to Query Builder (report)
  - RAW Expression into Field (full_name)
