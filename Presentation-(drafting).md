@@ -129,15 +129,11 @@ Query Building is a way to go! But building queries is hard. Data Mapper to buil
  - enforcing conditions ($book->addCondition('year', 1995)->insert(['new book', 'year'=>1993]) )
  - enforcing expression conditions ($book->addCondition('author_id', $book->ref('Author')->addCondition('gender','F')->action('field', ['id']));
  - traversal without loading( $book->withID(123)->ref('Author')->loadAny() )
- - many-to-one relationship with scope ( $author->ref('Book')->ref('Comment')->ref('
-system-wide conditions
-support for soft delete
-different soft-delete strategy
-undelete
-dirty fields
-reverting edits
-ordering
-multi-field ordering?
-joined fields
-expression ordering?
-explicit expression ordering?
+ - deep traversal ( $author->ref('Book')->ref('Comment')->ref('poster_id') )
+ - traversal with scope ( $author->ref('Book')->ref('Comment')->addCondition('rate', 5)->ref('poster_id') )
+ - system-wide conditions ( new Book($db); // conditions applied from $app scope! )
+ - support for soft delete 
+ - different soft-delete strategy ( $book->delete() / $book->softDelete() )
+ - undelete
+ - dirty fields ( $book->set('title', 'oops'); $book->unset('title'); )
+ - reverting edits ( $book->ref('Audit/Revisions')->loadAny()->undo() );
