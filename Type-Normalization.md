@@ -11,6 +11,7 @@ Agile Data recognizes some of the basic types. All persistence drivers are reque
 | bool   | boolean   | true / false type value. Optionally specify 'enum'=>['Y','N'] to store true as 'Y' and false as 'N'. By default uses [1,0].                                                                                                                                 | true              | 1         | true         |
 | array  |           | Optionally pass 'fmt' option, which is 'json' by default. Will json_encode and json_decode(..., true) the value if database does not support array storage.                                                                                                 | [2=>"bar"]        | {2:"bar"} | stored as-is |
 | binary |           | Supports storage of binary data                                                                                                                                                                                                                             |                   |           |              |
+| string |           | Will be trim() ed.                                                                                                                                                                                                                             |                   |           |              |
 
 
  - Money: http://php.net/manual/en/numberformatter.parsecurrency.php.
