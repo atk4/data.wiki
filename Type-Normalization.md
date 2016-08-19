@@ -42,3 +42,36 @@ There are 3 date formats supported:
 
 Type normalization is NOT designed for type formatting.
  
+## Loading data
+
+Persistence driver will walk through requested fields and will construct a `transformation string`:
+
+    $tr = [ 'field'=>fx(), 'field'=>fx(), ..]
+
+After reading each row of data Persistence will iterate to apply the conversion. If type is omitted, not supported or does not have to be converted (e.g. string), then $tr won't contain the key for the field.
+
+    $m->addField('myfield', [
+        'type'=>'money', 
+        'fmt'=> new NumberFormatter('de_DE', NumberFormatter::CURRENCY)
+    ]);
+
+or
+
+    $m->addField('myfield', [
+        'type'=>'money', 
+        'fmt'=>'de_DE'
+    ]);
+
+You can override the formatting function by specifying it to the field:
+
+    $m->addField('myfield', ['load_parse'=>function($value){ return (int)$value; }]);
+
+## Storing data
+
+Persistence driver does not care what you set inside your model. Validators can deal with that. But when you request to save your active record, it will change format of fields.
+
+You can specify format like this:
+
+
+
+    $m->addField('myfield', ['load_parse'=>function($value){ return (int)$value; }]);
