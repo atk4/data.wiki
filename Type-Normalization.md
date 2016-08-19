@@ -37,5 +37,7 @@ There are 3 date formats supported:
  - datetime: stores both date and time. Uses UTC in DB. Defaults to DateTime() class in PHP. Supports string input parsed by strtotime() or unix timestamp.
 
 
+## WARNING
 
+Type normalization is NOT designed for type formatting.
  
