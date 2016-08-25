@@ -1,5 +1,8 @@
 # Developer Wiki
 
+If you looking to help with development of Agile Data (and subsequently Agile Toolkit), this page will be kept up-to-date with our current development status as well as link to useful resources.
+
+**If you spot any outdated info on this page, please edit it right away!**
 
 ## Development Status
 
