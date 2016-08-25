@@ -21,13 +21,13 @@ Optional Joins, Derived Models, Import/Export tools and expressive RestAPI Serve
 
 Modern PHP frameworks have a lot of things to focus on, so the bundled database access tools
 are often lacking. Until now the only option was to use Doctrine 2, but with Agile Data
-you can get the same features in a much more elegant PHP-like way.
+you can get the same results in a much more elegant PHP-like way. In addition to all the basic features, Agile Data can help you in the complex situations **without hacks**:
 
 
 | Use Case                                                                  | Laravel Eloquent           |   |   |   |
 |---------------------------------------------------------------------------|----------------------------|---|---|---|
-| Can my model consist of records from multiple hard-joined tables?         | Only through Query Builder |   |   |   |
-| Can model property be populated from custom SQL expression?               |                            |   |   |   |
+| Can my model **automatically** populate and link multiple tables?                           | [No](http://stackoverflow.com/questions/25136211/laravel-inserting-into-multiple-tables) |   |   |   |
+| Can model property be populated from custom SQL expression?               | [No](http://laravel.io/forum/04-17-2014-user-row-fullname)                           |   |   |   |
 | Does my Entity have to extend a God Class?                                | Yes                        |   |   |   |
 | If I rename "name" into "first_name" in database, will this affect my API | Yes                        |   |   |   |
-|                                                                           |                            |   |   |   |
+| Can relation reference model with scope? | Hack |   |   |   |
