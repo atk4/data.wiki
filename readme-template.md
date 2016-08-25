@@ -4,7 +4,7 @@ Agile Data implements a new Database Access Logic created out of frustration wit
 ORM performance issues, lack of proper domain-model implementation in major
 frameworks and lack of unified support for NoSQL databases.
 
-**Everything you do with your SQL (or NoSQL) database, you can do with Agile Data just as efficiently.**
+**Everything you can do with raw SQL (or NoSQL), you can also do with Agile Data**
 
 Although Agile Data is a very young project, we have built a solid foundation with the aim
 to expose database features (such as sub-selects, joins, unions, expressions, aggregation
