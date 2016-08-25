@@ -1,0 +1,1 @@
+Agile Data, Documentation and Wiki content is licensed under MIT.
