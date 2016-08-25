@@ -31,8 +31,6 @@ you can get the same results in a much more elegant PHP-like way. In addition to
 | Does my Entity have to extend a God Class?                                | Yes                        |   |   |   |
 | If I rename "name" into "first_name" in database, will this affect my API | Yes                        |   |   |   |
 | Can relation reference model with scope? | Hack |   |   |   |
-
 | Will the mapper update only properties that I have changed? | Yes |
-
 | Can I load only specified fields into my model? | No |
 
