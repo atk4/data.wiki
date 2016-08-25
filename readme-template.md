@@ -15,7 +15,7 @@ impedance mismatch and are working to build extensions such as Audit Log, ACL, U
 Optional Joins, Derived Models, Import/Export tools and expressive RestAPI Server.
 
 > Agile Data is not a conventional ORM. We have redesigned the whole concept from the ground-up for
-> the modern word where SQL, NoSQL and BigData live in peace.
+> the modern world where SQL, NoSQL and BigData live in peace.
 
 ## Quick Comparison
 
