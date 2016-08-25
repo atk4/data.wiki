@@ -1,1 +1,1 @@
-Agile Data, Documentation and Wiki content is licensed under MIT and (c) by Agile Toolkit Limited UK
+Agile Data, Documentation and Wiki content is licensed under MIT and (c) by [Agile Toolkit Limited](http://agiletoolkit.org) UK
