@@ -1,19 +1,43 @@
 # Developer Wiki
 
-Our Wiki is used to discuss concepts proposals, 
 
+## Development Status
 
-Here are some articles and items that are up for public discussion. Read then talk with others on [Gitter.im](http://gitter.im/atk4/data)
+ - Agile Data ^1.0 is safe to use in your project.
+ - Progress on ^1.1 is here: https://github.com/atk4/data/milestone/7
+   - Refactor `$m->join()` logic
+   - Add support for typecasting (datetime, money, etc)
+   - Add support for custom validators (and docs!)
+   - Add support for flags (readonly, visible, editable)
+   - Start using transactions for CRUD operations
+   - Other improvements
+ - We brainstorm ideas for ^1.2 in Gitter.im. 
+
+Additional resources
+
+ - Put some work in [data-primer](/atk4/data-primer) - a sample app demonstrating features
+ - Create some publicity in Google+, Facebook and Twitter
+ - Create blog post on features from 1.1
+ - Create screencast video update for 1.1
+
+Research
+
+ - Create Full Agile Data feature Matrix
+ - Crowdsource feature comparison with generic ORMs (cake, eloquent, fuel, etc)
+ - Update migration guides: [Yii](Agile-Data-for-Yii2-developers), [Doctrine 2](Agile-Data-for-Doctrine-users), Eloquent, CakePHP3
+
+Draft Documentation
+
+Here are some documents that we are still changing and at some point they must be moved into [General Documentation](http://agile-data.readthedocs.io/en/develop/).
 
  - [SQL Action Matrix](SQL Action Matrix) - how queries are constructed for different actions()
  - [Hooks](Hooks) - which hooks are needed and what are the parameters
  - [Use of branches](Use-of-branches) - On release policy, branches and to help you decide which version to use.
 
 
-## Older Info (obsolete and to be moved into Documentation)
+## Obsolete Info 
 
-Agile Data is a unique library that enforces correct design of Business Logic in your PHP
-application and handles persistence (interaction with database) in flexible and scalable way.
+Needs to make sure it's fully moved into Docs and delete. Those documents may be inaccurate.
 
  - [Business Models](https://github.com/atk4/dataset/wiki/Business-Models) - Implement a clean business logic [DM].
  - [Active Record](https://github.com/atk4/dataset/wiki/Active-Record) - Use this when you need individual record access [DM].
@@ -26,8 +50,15 @@ application and handles persistence (interaction with database) in flexible and 
  - [Unit-testing](https://github.com/atk4/dataset/wiki/Unit-Testing) - Business Models can be decoupled from persistence layer for efficient Unit Testing [DM].
  - [Aggregation and Reports](https://github.com/atk4/dataset/wiki/Aggregaation-and-Reports) - Support report generation techniques, aggregation and unions for your Business models [DM].
 
+## Stray Articles
+
+If you find a page on a Wiki that does not belong to any category, link it below:
+
+ - here..
+
 
 ## Links
 
-- [Reinventing the faulty ORM concept. (+sub-queries, joins, data-sets, events, active record and n+1 problem)](https://www.reddit.com/r/PHP/comments/4f2epw/reinventing_the_faulty_orm_concept_subqueries/)
-
+ - [Reinventing the faulty ORM concept. (+sub-queries, joins, data-sets, events, active record and n+1 problem)](https://www.reddit.com/r/PHP/comments/4f2epw/reinventing_the_faulty_orm_concept_subqueries/)
+ - [Agile Data, my second open-source project - efficient alternative to ORMs](https://www.reddit.com/r/PHP/comments/4xjus9/agile_data_my_second_opensource_project_efficient/)
+ - [Love and Hate between ORM and Query Builders. (Draft for my Tech Talk on Agile Data). Please post your feedback!](https://www.reddit.com/r/PHP/comments/4zbza6/love_and_hate_between_orm_and_query_builders/)
