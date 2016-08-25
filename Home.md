@@ -60,8 +60,19 @@ If you find a page on a Wiki that does not belong to any category, link it below
  - here..
 
 
-## Links
+## Posts and Articles
 
+We're looking for more 3rd party blogs, tweets and mentions about Agile Data
+
+ - [Agile Data Tutorial (simple)](https://www.youtube.com/watch?v=WA4dVin9Hi8&list=PLUUKFD-IBZWYIaG22eAZo2KWpaNGZHkP8&index=1)
  - [Reinventing the faulty ORM concept. (+sub-queries, joins, data-sets, events, active record and n+1 problem)](https://www.reddit.com/r/PHP/comments/4f2epw/reinventing_the_faulty_orm_concept_subqueries/)
  - [Agile Data, my second open-source project - efficient alternative to ORMs](https://www.reddit.com/r/PHP/comments/4xjus9/agile_data_my_second_opensource_project_efficient/)
  - [Love and Hate between ORM and Query Builders. (Draft for my Tech Talk on Agile Data). Please post your feedback!](https://www.reddit.com/r/PHP/comments/4zbza6/love_and_hate_between_orm_and_query_builders/)
+
+## Links
+
+ - [Agile Data Github homepage: git.io/ad](http://git.io/ad)
+ - [Agile Data Site http://agiletoolkit.org/data](http://agiletoolkit.org/data)
+ - [Googele+ Community: https://plus.google.com/+AgileToolkitOrgCommunity](https://plus.google.com/+AgileToolkitOrgCommunity)
+ - [Facebook Page: https://www.facebook.com/agiletoolkit](https://www.facebook.com/agiletoolkit)
+
