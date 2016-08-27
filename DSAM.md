@@ -65,19 +65,70 @@ Join implements a strategy allows Model to load / save Record data into multiple
 
 Examples:
 
-You need to start by initializing Persistence then associating Models with it. 
+You need to start by initializing Persistence then associating Models with it. Persistence_SQL connects to an RDBMS databases. Persistence_Array considers an array that you specify to the constructor to be a database. There may be many other types of Persistences and they can implement anything into a Database.
 
-Joins:
+- Table: "user", "order" or "user_data"
+- ID: can be numeric, hash or even something else. ID may map into Table Field, but that's not necessary.
+- Table Row: basically a Hash: `['id'=>1, 'name'=>'John']`.
+- Table Field: Always a physical field `id` or `name`. For JSON-based databases can be optional.
 
-* Vendor-independent interface with vendor-dependent implementation
+## Record Term
 
-DataSet and Action declaration:
+* Record: structured data addressed through the combination of Model+ID
+* Field Data: One component of a record addressable by Field name name.
 
-* Condition - a special clause that may be true for 
-* DataSet - 
+It is important to note that Record in Agile Data is not same as Table Row. It may look similar (Record is also a Hash: `['name'=>'John']), however Records lives in Domain model and is persisistence-independent:
+
+ - Record can contain rows from multiple joined tables: "user join user_data on user_data.user_id = user.id"
+ - Field Data can come form Table Row, SQL expressions or calculated manually during loading action.
+ - Type of Field Data will use PHP standard types such as DateTime as opposed to Table Field, which is vendor-dependant.
+
+## DataSet Term:
+
+Finally, we have enough basic terms to fully define DataSet and Actions.
+
+* Condition - a special clause defined for Field or through Expression Feature that can determine if Table Row is eligible. 
+* DataSet - collection of Records for which respective Table Rows will satisfy all Conditions defined for a Model
+
+Example:
+
+```
+$m = new User($db);
+```
+
+Assuming that $m didn't apply any Condition during Initialization, and that Model `$m` is using Table 'user', then all Rows inside `user` will map into Records for the DataSet of `$m`.
+
+```
+$m->join('user_details.user_id')
+```
+
+Using a straight Join Feature will affect the DataSet. A Row that does not have a corresponding Row inside user_details Table will no longer be eligible.
+
+```
+$m->addCondition('is_email_confirmed', true);
+```
+
+Adding a Condition is another way how to narrow down a DataSet. `is_email_confirmed` refers to a Field, which will be Mapped into a DSQL expression used to test Row eligibility.
+
+## Action Term
+
+Action describes an operation that may affect one or multiple records inside DataSet. This may be a read operation or delete operation.
+
+It's important to note that Action has no access to Records that are outside of DataSet.
+
+- Example:
+
+`action('delete')` Maps into a DSQL Query for deleting all Records from DataSet. Similarly `action('count')` maps into an aggregation query that returns number of records in DataSet when Executed.
 
 ## Defining Active Record
 
-* Active Record - the in-memory copy of a Record along with corresponding Table and ID.
-* Active Record Actions - 
+* Active Record - the in-memory copy of a single Record with ID of `$m->id`.
+* Active Record Actions - a special set of actions for implementing Load, Iterate, Update, Replace and Delete operations.
 
+NOTE: do not confuse `$m->action('delete')` with `$m->delete()`. First Active Record from DataSet and the second deletes ALL Records from DataSet.
+
+Examples:
+
+Calling `$m->load($id)` will find a Record inside a DataSet and load Field Data into `$m->data` hash. The `$id` will be stored in `$m->id`. 
+
+You can interact with the Field Data through `set()`/`get()` model methods. When you call `$m->save()`, the modified data of Active Record will be saved inside DataSet.
