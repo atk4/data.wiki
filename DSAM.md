@@ -1,6 +1,6 @@
 This is the specification for DataSet and Action Mapping pattern.
 
-**Valid for Agile Data v 1.1**
+_Valid for Agile Data v 1.1_
 
 ## Core Terms
 
