@@ -1,5 +1,7 @@
 This is the specification for DataSet and Action Mapping pattern.
 
+**Valid for Agile Data v 1.1**
+
 ## Core Terms
 
 * Mapping - converting a vendor-independent object into a vendor-specific object.
@@ -252,4 +254,12 @@ $user->load(1)->ref('country_code');
 
 Now, `code` is not necessarily a unique field, so during traversal, an attempt to load Active Record for Currency may have several matching records. Only the first record will be loaded, so be sure to properly define Record Order.
 
+## Hook Terms
 
+* Hook is an action that can be executed at certain times while working with a Model.
+* Hook is defined by a 'model object', 'spot', 'priority' and 'callable'
+* Cloning a model will NOT clone hooks, but will keep their references. Never use `$this` inside a hook if you plan to Clone model.
+* Domain Model hooks operate with Model Fields regardless of Associated Persistence.
+* Persistence Hooks operate with Actions/Queries after they are Mapped into a vendor-specific object.
+
+**TO BE CONTINUED**
