@@ -148,6 +148,8 @@ You can interact with the Field Data through `set()`/`get()` model methods. When
 * If Save Action is executed on an Active Record that is NOT dirty (even after calling before-save hooks), it will be silently skipped.
 * Field flags: describes various properties of a field, such as "read_only", "never_persist" or "never_save". If all Dirty Fields of Active Record have properties of either never_persist or never_save, then Active Record is not considered Dirty.
 * Dirty fields are no longer Dirty after successful save action, even if Field value wasn't actually stored into Table Field because of Field Flag.
+* `$id_field` - contains the name of Table (TODO: unsure, may be Model Field) Field which is considered to be ID. Defaults to "id".
+* `$title_field` - contains a name of Model Field, that better represents "title" of a Record. Defaults to "name" but does not have to be necesserily defined, as functionlity relying on "Title Field" will have a fail-safe mechanisms around it.
 
 Example:
 
@@ -272,5 +274,25 @@ Now, `code` is not necessarily a unique field, so during traversal, an attempt t
 * Cloning a model will NOT clone hooks, but will keep their references. Never use `$this` inside a hook if you plan to Clone model.
 * Domain Model hooks operate with Model Fields regardless of Associated Persistence.
 * Persistence Hooks operate with Actions/Queries after they are Mapped into a vendor-specific object.
+
+## Importing Fields
+
+* Imported Field: Field that is added to a model by using a Field inside a related model
+* Dereferencing: Removal of "_id" from the end of the field.
+* Title Field Import: Will import a "title" field from related Model into Dereferenced $our_field and will also implement "lookup-on-save" strategy.
+* Aggregate Field: Imported field that is wrapped inside aggregate function (e.g. sum())
+* Lookup-on-save: Instead of specifying ID of related records allows you to specify it's Title field.
+
+Lookup-on-save needs some clarification:
+
+```
+$user->hasOne('currency_id', new Currency())->addTitle();
+```
+
+Calling addTitle here will import a Title Field and call it by dereferencing "currency_id" into "currency". This title will additionally register a hook. If you omit 'currency_id' but specify 'currency' value instead, then Reference will map sub-query for "id" from Currency with a specific Name condition into the value of Field "currency_id" before saving.
+
+Field importing is Feature implemented by Reference_SQL_One and Aggregate Field is implemented by Reference_SQL_Many.
+
+
 
 **TO BE CONTINUED**
