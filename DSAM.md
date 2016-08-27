@@ -165,6 +165,7 @@ For SQL There are 3 types of Reference Definition and 3 types of Reference Trave
 * Reference_hasMany - indicates that single Record of a model relates to DataSet consisting of 0..many records of a Referenced Model that is Initialized with the same Persistence.
 * Reference_hasOne - indicates that single Record of a model may have 0 or 1 Records inside the DataSet of Referenced Model that is Initialized with the same Persistence.
 * Generic Reference - indicates that single Record relates to DataSet of a specific Model, potentially associated with a different persistence.
+* Flag "mandatory" can be used on a field used by Reference_hasOne, to ensure that exactly 1 record is referenced.
 
 There is no need for many-to-many or any other relation types because any of the above references can be used with different types of traversal:
 
