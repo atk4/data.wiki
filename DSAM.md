@@ -84,6 +84,7 @@ It is important to note that Record in Agile Data is not same as Table Row. It m
  - Record can contain rows from multiple joined tables: "user join user_data on user_data.user_id = user.id"
  - Field Data can come form Table Row, SQL expressions or calculated manually during loading action.
  - Type of Field Data will use PHP standard types such as DateTime as opposed to Table Field, which is vendor-dependant.
+ - In most cases, however, Record field will have a corresponding Table field, but even in this case the name of Table Field can be different to Record Field. 
 
 ## DataSet Term:
 
