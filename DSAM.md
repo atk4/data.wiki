@@ -1,6 +1,7 @@
 This is the specification for DataSet and Action Mapping pattern. It is considered a BluePrint for implementing Agile Data.
 
-_Valid for Agile Data v 1.1_
+- Status: Draft
+- _Valid for Agile Data v 1.1_
 
 ## Core Terms
 
