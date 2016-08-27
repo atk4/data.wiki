@@ -132,7 +132,7 @@ It's important to note that Action has no access to Records that are outside of 
 * Loaded Model - A state of a Model where Active record have been loaded from DataSet.
 * Unloaded Model - A default state of a Model, where Active Record has not been loaded yet or have been explicitly `unload()`ed. 
 
-NOTE: do not confuse `$m->action('delete')` with `$m->delete()`. First Active Record from DataSet and the second deletes ALL Records from DataSet.
+NOTE: do not confuse `$m->delete()` with `$m->action('delete')`. First Active Record from DataSet and the second deletes ALL Records from DataSet.
 
 Examples:
 
