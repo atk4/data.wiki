@@ -89,6 +89,8 @@ Finally, we have enough basic terms to fully define DataSet and Actions.
 
 * Condition - a special clause defined for Field or through Expression Feature that can determine if Table Row is eligible. 
 * DataSet - collection of Records for which respective Table Rows will satisfy all Conditions defined for a Model
+* Order - defines Record Order within DataSet by using Field or through Expression Feature.
+* Limit - defines offset/max Records, but will only affect "select" (iterating) action.
 
 Example:
 
@@ -124,6 +126,8 @@ It's important to note that Action has no access to Records that are outside of 
 
 * Active Record - the in-memory copy of a single Record with ID of `$m->id`.
 * Active Record Actions - a special set of actions for implementing Load, Iterate, Update, Replace and Delete operations.
+* Loaded Model - A state of a Model where Active record have been loaded from DataSet.
+* Unloaded Model - A default state of a Model, where Active Record has not been loaded yet or have been explicitly `unload()`ed. 
 
 NOTE: do not confuse `$m->action('delete')` with `$m->delete()`. First Active Record from DataSet and the second deletes ALL Records from DataSet.
 
@@ -146,7 +150,106 @@ Active Record Save action will map into DSQL Query that will have SET clause for
 
 For SQL There are 3 types of Reference Definition and 3 types of Reference Traversal. New definition types can be added.
 
-* Reference_hasMany - indicates that single Record of a model relates to DataSet consisting of 0..many records of a Referenced Model.
-* Reference_hasOne - indicates that single Record of a model may have 0 or 1 Records inside the DataSet of Referenced Model. 
-* Generic Reference - a more generic declaration 
+* Reference_hasMany - indicates that single Record of a model relates to DataSet consisting of 0..many records of a Referenced Model that is Initialized with the same Persistence.
+* Reference_hasOne - indicates that single Record of a model may have 0 or 1 Records inside the DataSet of Referenced Model that is Initialized with the same Persistence.
+* Generic Reference - indicates that single Record relates to DataSet of a specific Model, potentially associated with a different persistence.
+
+There is no need for many-to-many or any other relation types because any of the above references can be used with different types of traversal:
+
+* Active Record Traversal - requesting Reference to return a Model with DataSet (and potentially loaded Active Record) that corresponds to Active Record of source Model.
+* DataSet Traversal - requesting Reference to return a Model with DataSet that corresponds to the DataSet of Source Model.
+* Linking - requesting Reference to return a Model with a DataSet that will map into Query that can be used to Compose an Expression usable in Source Model Mapping (SubQuery).
+
+The following matrix will describe if you will receive a Loaded or Unloaded Model after traversal. 
+
+|                         | Reference_HasOne | Reference_HasMany | Generic                     |
+|-------------------------|------------------|-------------------|-----------------------------|
+| Active Record Traversal | loaded/unloaded  | unloaded          | as decided inside call-back |
+| DataSet Traversal       | unloaded         | unloaded          | as decided inside call-back |
+| Linking                 | unloaded         | unloaded          | unsupported                 |
+
+Example:
+
+Category hasMany User. User hasOne category. 
+
+```
+$category->load(1)->ref('User')
+
+  // All users which belong to category 1
+  // WHERE user.category_id = 1
+  // If there is no category 1, will throw exception.
+
+$category->unload()->ref('User')
+
+  // All users that have a category that fall into DataSet of $category.
+  // WHERE user.category in (select id from category <..where..>)
+  // If dataSet of $category is empty, will result in empty DataSet for User.
+
+$category->withID(1)->ref('User')
+
+  // Same as with load(1) but without extra query. 
+  // WHERE user.category in (select id from category <..where..> AND id=1)
+  // If there is no category 1, will result in empty DataSet for User.
+
+$user->load(1)->ref('category_id')
+
+  // Will load category for a corresponding user
+  // WHERE ID=category_id
+  // If there is no user 1, load() will throw exception
+  // If category_id is null, returns Unloaded Model
+  // If you execute action save() to add category, will automatically populate
+  //     Field Data to ID of newly added category inside Active Record of source model
+  // If you execute action load() to change category, will automatically populate
+  //     Field Data to ID of newly loaded category inside Active Record of source model
+  // If Active Record is changed, you have to explicitly save it.
+
+$user->unload()->ref('category_id')
+
+  // DataSet of Category consisting of all Records that is used at least by 
+  //    one Record inside DataSet of source model.
+  // WHERE ID in (select user.category_id <..where..>)
+
+$user->withID(1)->ref('category_id');
+
+  // DataSet of Category consisting of a 0 or 1 Record which ID is equals to the
+  //    category Mapped from the DataSet of User Model which consits of 0 or 1 record
+  //    where Record ID equals to 1.
+  // WHERE ID in (select user.category_id <..where..> AND user.id = 1) 
+  // This is similar to the load(1) approach above, but with few differences:
+  //  - You'll have to call tryLoadAny() to load that potential record
+  //  - Adding new record will not affect anything
+
+```
+
+I must also talk about the DataSet of hasOne traversal of Active Record. 
+
+```
+$user->load(1)->ref('category_id')->export()
+```
+
+Even though this type of traversal will load Active Record inside Category model, the DataSet
+will not be Conditioned. Calling export() like demonstrated above will output full DataSet for Category
+Records that are eligible to be stored inside category_id. 
+
+This is done so that you could present all the possible category options inside a "DropDown" but also to validate that user-selected option is indeed a good category. This does not affect any conditions added when specifying a Referenced Model.
+
+Next, if you execute this code:
+
+```
+$user->withID(1)->ref('category_id')->export()
+```
+
+You will receive the maximum of one Record because DataSet will be conditioned.
+
+### Non-ID field referencing
+
+When defining references, we normally assume that hasOne will mean `source.target_id = target.id` and for hasMany `source.id = target.source_id`. It is, however, possible to change both "our_field" and "their_field" for each Reference Definition. This can result in scenarios like this:
+
+```
+$user->hasOne('currency_code', [new Currency(), 'their_field'=>'code']);
+$user->load(1)->ref('country_code');
+```
+
+Now, `code` is not necessarily a unique field, so during traversal, an attempt to load Active Record for Currency may have several matching records. Only the first record will be loaded, so be sure to properly define Record Order.
+
 
