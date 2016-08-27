@@ -210,6 +210,7 @@ $user->load(1)->ref('category_id')
   // WHERE ID=category_id
   // If there is no user 1, load() will throw exception
   // If category_id is null, returns Unloaded Model
+  // If category_id is null, and is mandatory and if active record was loaded will Throw Exception
   // If you execute action save() to add category, will automatically populate
   //     Field Data to ID of newly added category inside Active Record of source model
   // If you execute action load() to change category, will automatically populate
@@ -231,7 +232,6 @@ $user->withID(1)->ref('category_id');
   // This is similar to the load(1) approach above, but with few differences:
   //  - You'll have to call tryLoadAny() to load that potential record
   //  - Adding new record will not affect anything
-
 ```
 
 I must also talk about the DataSet of hasOne traversal of Active Record. 
