@@ -120,7 +120,7 @@ It's important to note that Action has no access to Records that are outside of 
 
 `action('delete')` Maps into a DSQL Query for deleting all Records from DataSet. Similarly `action('count')` maps into an aggregation query that returns number of records in DataSet when Executed.
 
-## Defining Active Record
+## Active Record Term
 
 * Active Record - the in-memory copy of a single Record with ID of `$m->id`.
 * Active Record Actions - a special set of actions for implementing Load, Iterate, Update, Replace and Delete operations.
@@ -132,3 +132,21 @@ Examples:
 Calling `$m->load($id)` will find a Record inside a DataSet and load Field Data into `$m->data` hash. The `$id` will be stored in `$m->id`. 
 
 You can interact with the Field Data through `set()`/`get()` model methods. When you call `$m->save()`, the modified data of Active Record will be saved inside DataSet.
+
+## Dirty Terms
+
+When Active Record is loaded, only a single copy of the record is stored in-memory. When you access Field Data through set/get, the original Field Data will be preserved inside the `$m->dirty` property. 
+
+Active Record Save action will map into DSQL Query that will have SET clause for the corresponding Dirty Fields only. Join feature will divert Save Action towards an appropriate Table/Row/Field.
+
+## Reference Terms
+
+* Referenced Model: describes a Model (Initialized or Not) that has some business-logic association with a current model.
+* Reference Definition: act of describing how exactly Referenced Model relates to current model.
+
+For SQL There are 3 types of Reference Definition and 3 types of Reference Traversal. New definition types can be added.
+
+* Reference_hasMany - indicates that single Record of a model relates to DataSet consisting of 0..many records of a Referenced Model.
+* Reference_hasOne - indicates that single Record of a model may have 0 or 1 Records inside the DataSet of Referenced Model. 
+* Generic Reference - a more generic declaration 
+
