@@ -140,7 +140,16 @@ Calling `$m->load($id)` will find a Record inside a DataSet and load Field Data 
 
 You can interact with the Field Data through `set()`/`get()` model methods. When you call `$m->save()`, the modified data of Active Record will be saved inside DataSet.
 
-## Dirty Terms
+## Field-related Terms
+
+* Default Value: field property that is set to non-null value. This value will be used by save() and get() when Active Record wasn't originally loaded and when Field Data wasn't explicitly specified by set(). It will also be used if schema-less persistence didn't have a value for Field when loading.
+* Dirty Field: indicates that Field of Active Record has different value to original "loaded" value or "default" value if Active Record wasn't loaded.
+* Active Record is considered Dirty if at least one field is Dirty.
+* If Save Action is executed on an Active Record that is NOT dirty (even after calling before-save hooks), it will be silently skipped.
+* Field flags: describes various properties of a field, such as "read_only", "never_persist" or "never_save". If all Dirty Fields of Active Record have properties of either never_persist or never_save, then Active Record is not considered Dirty.
+* Dirty fields are no longer Dirty after successful save action, even if Field value wasn't actually stored into Table Field because of Field Flag.
+
+Example:
 
 When Active Record is loaded, only a single copy of the record is stored in-memory. When you access Field Data through set/get, the original Field Data will be preserved inside the `$m->dirty` property. 
 
