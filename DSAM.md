@@ -63,7 +63,7 @@ Join implements a strategy allows Model to load / save Record data into multiple
 * Table - identifier describing name of table/collection/file inside a database
 * ID - identifier that points towards a structured data inside a specific table
 * Table Row - structure data that can be addressed through the combination of Database+Table+ID.
-* Table Field - column or field inside Database
+* Table Field - column or field inside Table Row (works with schema-less DB)
 
 Examples:
 
