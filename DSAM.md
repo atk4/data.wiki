@@ -36,7 +36,7 @@ Now suppose that Audit model uses MongoDB for scalability. When traversing from 
 
 * Model - an object representing a business entity.
 * Field - Feature describing a property of a business entity.
-* Join - Feature describing a pattern between tables Tables.
+* Join - Feature describing a pattern between database Tables.
 * Reference - Feature describing a pattern between Models.
 * Persistence - Feature containing core Mapping logic.
 * Association - Process in which Model is linked with Persistence.
@@ -46,7 +46,7 @@ Examples:
 
 "Model" is an object. We can create it `new Client()` and pass around. It can be safely cloned and later associated with Persistence. Init is not executed until the Association. 
 
-When Model is Initialized, Persistence can choose a Class to be used by Fields, Joins, Expressions and Relations. The class must implement the basic interface so that Model could interact with the class. For instance:
+When Model is Initialized, Persistence can choose a Class to implement Features such as Fields, Joins, Expressions and Relations. This class must implement the basic interface so that Model could interact with the class. For instance:
 
 ```
 $this->addField('name');
