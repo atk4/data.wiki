@@ -67,7 +67,7 @@ Join implements a strategy allows Model to load / save Record data into multiple
 
 Examples:
 
-You need to start by initializing Persistence then associating Models with it. Persistence_SQL connects to an RDBMS databases. Persistence_Array considers an array that you specify to the constructor to be a database. There may be many other types of Persistences and they can implement anything into a Database.
+You need to start by initializing Persistence then associating Models with it. Persistence_SQL connects to an RDBMS databases. Persistence_Array considers an array that you specify to be a database. There may be many other types of Persistences and they can implement anything into a Database.
 
 - Table: "user", "order" or "user_data"
 - ID: can be numeric, hash or even something else. ID may map into Table Field, but that's not necessary.
