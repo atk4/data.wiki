@@ -12,9 +12,17 @@ Here are the requirements for the object model:
 ## Use case scenario
 
 When a new user registers with the portal, new "Person" entry is created. By default he is not admin nor employee. Person can then log in again anytime he needs. 
- 
 
-When person wants to go ahead and place a new order, this creates a new "Client" record for him. This is essentially his 
+When person wants to go ahead and place a new order, this creates a new "Client" record for him, unless he already has one, in which case the existing record is used. The client record has some mandatory fields but those are not enforced until checkout takes place.
+
+Additionally, new Order is placed, with the status "in-progress". Any parson that is associated with the "Client" can see order while it is in progress and modify it.
+
+When new Client is created, then Person who created it will automatically be linked through "contact_person_id". Any person who is allowed to access client data is related through intermediate "client_person" table. 
+
+##
+
+
+
 
 ----------------------
 
