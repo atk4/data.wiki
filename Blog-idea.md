@@ -19,9 +19,19 @@ Additionally, new Order is placed, with the status "in-progress". Any parson tha
 
 When new Client is created, then Person who created it will automatically be linked through "contact_person_id". Any person who is allowed to access client data is related through intermediate "client_person" table. 
 
-##
+While Person can access only companies he is linked to, Admin can access any company. Employee has access to a separate section of the site, where he can only see currently placed order and can perform limited number of operations with them.
 
+## Application Database Setup
 
+ - tables: person, client, order and 'client_person'.
+ - relations: order.client_id, client.contact_person_id and client_person.person_id/client_person.client_id.
+ - flags: person.is_employee, person.is_admin.
+
+## Logical entity Setup
+
+### Person
+
+Define this as a base class extending from Model. addField('is_employee') and addField('is_admin');
 
 
 ----------------------
