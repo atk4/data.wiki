@@ -33,13 +33,3 @@ While Person can access only companies he is linked to, Admin can access any com
 
 Define this as a base class extending from Model. addField('is_employee') and addField('is_admin'). Create supplementary classes 'Employee' and 'Admin'. 
 
-
-----------------------
-
-person is super-type of client and employee
-person becomes client when it have order
-one person can be client and employee at the same time - not sure about this yet
-what is contact in this case? maybe it's just a person model + joined contact_info table (phone, email + address)?
-client can have multiple contact-persons, probably should be able to set one contact person as primary for this client (in scope of particular order).
-client (mostly juridical person, but can be physical person) can have one authorized person (physical person), but this is in scope of particular order. In another order client can have another authorised person.
-maybe at some point i'll need to be able to register some kind of contacts like in CRM for leads/opportunities. Maybe only thing I know about this contact is his e-mail address if this lead is received by e-mail ... That's for a future, but have to keep this in mind while creating these models now.
