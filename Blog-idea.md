@@ -31,7 +31,7 @@ While Person can access only companies he is linked to, Admin can access any com
 
 ### Person
 
-Define this as a base class extending from Model. addField('is_employee') and addField('is_admin');
+Define this as a base class extending from Model. addField('is_employee') and addField('is_admin'). Create supplementary classes 'Employee' and 'Admin'. 
 
 
 ----------------------
