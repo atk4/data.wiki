@@ -29,17 +29,30 @@ $payment->hasMany('Allocations', new Allocation());
 // Allocation hasOne('invoice_id', Invoice());
 ```
 
-you may want to copy to copy your structure either into a different data-set (e.g. Archived Invoices) or perhaps into different persistence, there are number of things to consider:
+you may want to copy to copy your structure either into a different data-set (e.g. Archived Invoices) or perhaps into different persistence, there are number of things to consider, like relations, ID mapping, many-to-many relations, field type conversions and more, but ATK Data can take care of that all. As developer you would be able to perform the operation like this:
+
+``` php
+$associations = $invoices->deepCopy(new Invoice($new_db), ['Lines'], ['id'=>'original_id']);
+$payments->deepCopy(new Payment($new_db), ['Allocations'], ['id'=>'original_id'], $associations);
+```
+
+### ADP1810-2 Spreadsheet persistence
+
+This is a proposal to implement a configurable read-only spreadsheet persistence. It would allow you to pass an extended configuration but ultimately would offer you the ability to read (and deep copy) data off your spreadsheet.
+
+This persistence will be an add-on relying on PHP Spreadsheet library.
+
+``` php
+$spreadsheet = new Spreadsheet\Persistence($file, $config);
+
+$model = $spreadsheet->getModel('sheet 2');
+
+// works like a regular model here, so you can pass it into Grid
+$app->add('Grid')->setModel($model);
+```
 
 
-If you are using ATK Data in the commercial project, put extra 10h into your estimate. 
 
-
-
-
-If you looking to help with development of Agile Data (and subsequently Agile Toolkit), this page will be kept up-to-date with our current development status as well as link to useful resources.
-
-**If you spot any outdated info on this page, please edit it right away!**
 
 ## Request for Comments
 
