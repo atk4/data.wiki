@@ -18,7 +18,7 @@ The following topics are currently in focus. We always try to discuss features a
 
 ### Deep Copy
 
-[Copy model object into different data-set while traversing into relations and mapping links](Deep Copy)
+(Copy model object into different data-set while traversing into relations and mapping links)[Deep Copy]
 
 Assuming you have the following models:
 
