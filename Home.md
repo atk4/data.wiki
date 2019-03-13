@@ -16,7 +16,79 @@ Have you got some spare time and energy in the evening? We are a friendly team, 
 
 The following topics are currently in focus. We always try to discuss features and produce white-papers before following up with the implementation. 
 
-### ADP1810-1 Deep Copy
+### ADP1903-1 Actions
+
+[Register Model-specific actions](Actions)
+
+A model in ATK Data represents one or several real-life objects of same type. The unique quality of ATK is that those fields can be discovered and interpreted by UI, APIs and Add-ons.
+
+Currently ATK Data models are missing implementation of "Action". Unlike a method, action is a high-level operation that could also be interpreted by UI layer and directly presented to the user. This way - instead of making developer implement a custom UI for triggering an obscured method - the action is presented.
+
+Action contains info about arguments, info about return value, action title/icon/presentation options (e.g. danger, confirm), requirements for a model state (specific record, record set, unloaded) and also a method to verify invocation privileges.
+
+#### Example - Sending a Notification
+
+In our apps we often have model representing a client or a user. We want to make it possible to send a notification to a user.
+
+I'll also assume that a "transport" add-on is available, which can send a message and track it's delivery progress.
+
+Lets start by registering action for the user:
+
+
+``` php
+$this->addAction('sendNotification', [
+  'args'=>[
+    new Action\Argument\Value( function() use($app) { return $app->getTransport(); }  ),
+    new Action\
+  ]
+]);
+
+
+
+
+ - have information about arguments and return value of the action
+ - the actual code could be a call-back, dynamic method or residing inside trait.
+ - action argument could be a model or a data-set
+ - if model is specified may place restrictions on it's persistence
+
+The goals for the action argument description is to:
+
+ - allow UI to intelligently offer user to specify value for each argument
+ - allow UI to prepare values or pre-configure arguments
+ - remain decoupled and allow for interoperability between add-ons and components from various authors to work together
+
+
+
+
+
+
+
+ATK Data models primary role is to contain meta-information about the model, fields and how it can be persisted. 
+
+Currently we are missing ability to add high-level methods.
+
+
+
+
+Assuming you have the following models:
+
+``` php
+$invoice->hasMany('Lines', new InvoiceLine());
+$payment->hasMany('Allocations', new Allocation());
+
+// Allocation hasOne('invoice_id', Invoice());
+```
+
+you may want to copy to copy your structure either into a different data-set (e.g. Archived Invoices) or perhaps into different persistence, there are number of things to consider, like relations, ID mapping, many-to-many relations, field type conversions and more, but ATK Data can take care of that all. As developer you would be able to perform the operation like this:
+
+``` php
+$associations = $invoices->deepCopy(new Invoice($new_db), ['Lines'], ['id'=>'original_id']);
+$payments->deepCopy(new Payment($new_db), ['Allocations'], ['id'=>'original_id'], $associations);
+```
+
+
+
+### ADP1810-1 Deep Copy (IMPLEMENTED)
 
 [Copy model object into different data-set while traversing into relations and mapping links](Deep_Copy)
 
