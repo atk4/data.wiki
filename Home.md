@@ -72,7 +72,7 @@ Currently we are missing ability to add high-level methods.
 
 Assuming you have the following models:
 
-``` php
+​``` php
 $invoice->hasMany('Lines', new InvoiceLine());
 $payment->hasMany('Allocations', new Allocation());
 
