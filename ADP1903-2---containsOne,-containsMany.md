@@ -1,5 +1,4 @@
-<?php
-
+```
 
 $order->containsMany('labels', [new Labels(), 'serialize'=>'json']);
 
