@@ -1,4 +1,4 @@
-## W6
+## W6 (April 4 2019)
 
  - we need new persistence, "ArrayOfStrings", which will cast all values into string, will be parent for persistence\csv and persistence\json
  - typecasting should be performed by (whichever matches first):
